@@ -1,0 +1,47 @@
+Carry Weight Multiplier 让角色、背包、载具和地面能装下更多东西，而不改变物品的实际重量。在负重和容量检查中，物品按较低的重量计算，实际重量保持不变。
+
+[b]默认情况下，每件物品只按其重量的十分之一计算，所以各处都能装下十倍的东西。[/b]
+
+[h2]按较低重量计算的部分[/h2]
+[list]
+[*][b]随身物品：[/b]物品栏、背包内、手持、穿戴和快捷栏中的物品，包括液体
+[*][b]存放：[/b]容器、载具储物空间和地面
+[*][b]家具：[/b]拾起前的重量检查、光标信息面板，以及进入物品栏后的家具物品
+[*][b]菜单：[/b][b]移除窗帘[/b]和[b]拆除灯泡[/b]的重量检查
+[/list]
+
+[h2]保持原版的部分[/h2]
+物品的实际重量、武器的耐力消耗、动作耗时（包括拾起家具）、燃料燃烧时间、采集和鱼。
+
+[h2]副作用[/h2]
+[list]
+[*]负重行走时力量的提升会变少，因为这需要负重超过上限的一半。
+[*]载具装货后增加的质量会变少。
+[*]界面中的重量数字显示计算后的重量，动物除外。
+[*]读取这些重量的其他模组看到的也是计算后的重量。例如 Build Ahead 每趟会取回更多材料。
+[/list]
+
+[h2]沙盒选项[/h2]
+选项位于 [b]Carry Weight Multiplier[/b] 页面，可在开始新游戏时或在服务器的沙盒设置中调整。本模组的选项在游戏中以英文显示。
+[table]
+[tr][th]选项[/th][th]默认值[/th][th]说明[/th][/tr]
+[tr][td]Carried weight multiplier[/td][td]0.1[/td][td]0 至 1。0.1 按十分之一计算，0 不计重量，1 与原版相同。[/td][/tr]
+[/table]
+
+[h2]前置要求[/h2]
+[list]
+[*][b]ZombieBuddy[/b]（Java 模组加载器），需在模组列表中启用。
+[*]Steam 启动选项 [b]-agentlib:zbNative --[/b]（Project Zomboid → 属性 → 通用 → 启动选项）。未设置时本模组不会加载。
+[*]首次启动时，ZombieBuddy 会询问一次是否批准 [i]CarryWeightMultiplier.jar[/i]。
+[/list]
+
+[h2]兼容性[/h2]
+[list]
+[*]已在单人游戏中测试，尚未在多人游戏中测试。多人游戏中，服务器和每个客户端都需要 ZombieBuddy 和本模组。
+[*]可以添加到现有存档，此时使用默认值 0.1。
+[*]本模组不修改物品数据，因此移除后重量会恢复按原版计算。只因本模组才装得下的负重，届时可能导致超重。
+[/list]
+
+Source: https://github.com/TalkingHand/CarryWeightMultiplier
+
+[url=https://ko-fi.com/talkinghands2285][img]https://raw.githubusercontent.com/TalkingHand/CarryWeightMultiplier/main/art/kofi_button.png[/img][/url]

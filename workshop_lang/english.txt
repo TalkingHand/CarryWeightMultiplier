@@ -1,0 +1,47 @@
+Carry Weight Multiplier lets characters, bags, vehicles and the floor hold more, without changing how heavy anything really is. Items count for less in carry and capacity checks, while their real weight stays the same.
+
+[b]By default every item counts for a tenth of its weight, so everything holds ten times as much.[/b]
+
+[h2]What counts less[/h2]
+[list]
+[*][b]Inventory:[/b] items in your inventory, in bags, in your hands, worn and on the hotbar, fluids included
+[*][b]Storage:[/b] containers, vehicle storage and the floor
+[*][b]Furniture:[/b] the check before picking it up, the cursor panel, and the item once it is in your inventory
+[*][b]Menus:[/b] the weight check on [b]Remove Curtains[/b] and [b]Remove Light Bulb[/b]
+[/list]
+
+[h2]What stays vanilla[/h2]
+Each item's real weight, weapon stamina use, action times (furniture pickup included), fuel burn time, foraging and fish.
+
+[h2]Side effects[/h2]
+[list]
+[*]Strength rises less often from walking loaded, because that needs a load over half the carry limit.
+[*]Vehicles gain less mass from cargo.
+[*]Weight numbers in the UI show the counted weight, except for animals.
+[*]Other mods that read these weights see the counted weight too. Build Ahead, for example, fetches more materials per trip.
+[/list]
+
+[h2]Sandbox option[/h2]
+The option is on the [b]Carry Weight Multiplier[/b] page. Set it when you start a new game, or in the server's sandbox settings.
+[table]
+[tr][th]Option[/th][th]Default[/th][th]Description[/th][/tr]
+[tr][td]Carried weight multiplier[/td][td]0.1[/td][td]0 to 1. 0.1 counts a tenth, 0 counts nothing, 1 is vanilla.[/td][/tr]
+[/table]
+
+[h2]Requirements[/h2]
+[list]
+[*][b]ZombieBuddy[/b] (Java mod loader), enabled in the mod list.
+[*]Steam launch option [b]-agentlib:zbNative --[/b] (Project Zomboid → Properties → General → Launch Options). Without it the mod does not load.
+[*]On the first start, ZombieBuddy asks once to approve [i]CarryWeightMultiplier.jar[/i].
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Tested in single player. Multiplayer is not tested: the server and every client would need ZombieBuddy and this mod.
+[*]Can be added to an existing save, which then uses the default 0.1.
+[*]The mod changes no item data, so weights count as in vanilla again once it is removed. A load that only fit because of the mod may then leave you overloaded.
+[/list]
+
+Source: https://github.com/TalkingHand/CarryWeightMultiplier
+
+[url=https://ko-fi.com/talkinghands2285][img]https://raw.githubusercontent.com/TalkingHand/CarryWeightMultiplier/main/art/kofi_button.png[/img][/url]
