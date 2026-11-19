@@ -1,5 +1,5 @@
 # CarryWeightMultiplier: vanilla dependencies (format: _guide/README.md "9. 게임 업데이트 대응")
-# checked: 42.21.0 (pzt run 2026-11-02, 69 PASS)
+# checked: 42.22.2 (pzt 2026-11-10 combined client, 0 FAIL)
 #
 # Java: java/src/main/java/talkinghand/carryweightmultiplier (Patches.java, Load.java).
 #
@@ -22,6 +22,7 @@ java-call	InventoryContainer.getInventory(), getWeightReduction(); ItemContainer
 assume	ItemContainer.getContentsWeight sums getUnequippedWeight	Load.children treats it as already a tenth
 assume	Capacity and carry checks read the patched getters	ItemContainer.hasRoomFor, TransactionManager, ISInventoryTransferAction, IsoGameCharacter.getInventoryWeight, IsoGridSquare.getTotalWeightOfItemsOnFloor
 assume	Stamina, action time, fuel, forage, fish, compost read getWeight or getActualWeight, not the patched getters	CombatManager, ISChopTreeAction, Transaction, ISCampingMenu, forageSystem, Fish.lua, IsoCompost
+assume	Heavy load moodle reads getInventory().getCapacityWeight() / getMaxWeight()	zombie.characters.Moodles.Moodle.update (HEAVY_LOAD); test: moodleLight/moodleHeavy
 assume	Strength XP needs a load over half of getMaxWeight, read through the patched total	server/XpSystem/XpUpdate.lua:33. It comes less often
 assume	hasRoomFor(character, float) takes the number as given; other callers pass already scaled weights, so it stays unpatched	zombie.inventory.ItemContainer, ISInventoryPane:1439, ISInventoryPaneContextMenu:2956
 assume	javaTransferItems compares the full getActualWeight with capacity and has no caller	client/TimedActions/ISInventoryTransferAction.lua:889

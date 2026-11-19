@@ -264,6 +264,50 @@ function T.menus()
 	log("RESULT pass=" .. T.pass .. " fail=" .. T.fail)
 end
 
+-- Heavy load moodle: Moodle.update reads getCapacityWeight / getMaxWeight, so it follows the counted weight.
+local moodleLogs = {}
+local function heavyLevel() return getPlayer():getMoodles():getMoodleLevel(MoodleType.HEAVY_LOAD) end
+local function loadLogs(ratio)
+	local i = inv()
+	for _, it in ipairs(moodleLogs) do i:Remove(it) end
+	moodleLogs = {}
+	local p = getPlayer()
+	local each = instanceItem("Base.Log"):getUnequippedWeight()
+	local want = p:getMaxWeight() * ratio - p:getInventoryWeight()
+	for n = 1, math.max(0, math.floor(want / each)) do moodleLogs[n] = i:AddItem("Base.Log") end
+	local vanilla = 0
+	for _, it in ipairs(moodleLogs) do vanilla = vanilla + it:getActualWeight() end
+	log("moodle load logs", #moodleLogs, "counted", p:getInventoryWeight(), "vanilla logs", vanilla, "max", p:getMaxWeight())
+end
+
+-- earlier sections leave items behind; set them aside so only the logs count
+local setAside = {}
+function T.moodleSetAside()
+	local p, i = getPlayer(), inv()
+	local items = i:getItems()
+	for n = items:size() - 1, 0, -1 do
+		local it = items:get(n)
+		if not p:isEquipped(it) and not p:isEquippedClothing(it) and it:getAttachedSlot() < 0 then
+			setAside[#setAside + 1] = it
+			i:Remove(it)
+		end
+	end
+	log("set aside", #setAside, "left counted", p:getInventoryWeight())
+end
+function T.moodleLoad(ratio) loadLogs(ratio) end
+-- vanilla 42.21 MoodleStat.HEAVY_LOAD: level 1 over 1.0, 2 from 1.25, 3 from 1.5, 4 from 1.75 of the counted max
+function T.moodleCheck(want)
+	local p = getPlayer()
+	local ratio = p:getInventory():getCapacityWeight() / p:getMaxWeight()
+	check("heavy load level at counted ratio " .. string.format("%.3f", ratio), heavyLevel() == want,
+		"level=" .. tostring(heavyLevel()) .. " want=" .. want)
+end
+function T.moodleRestore()
+	loadLogs(0)
+	for _, it in ipairs(setAside) do inv():AddItem(it) end
+	setAside = {}
+end
+
 function T.run()
 	for _, name in ipairs({ "single", "carried", "bag", "weapon", "fluid", "others" }) do
 		local ok, err = pcall(T[name])
