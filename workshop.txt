@@ -1,6 +1,6 @@
 version=1
 id=3832023168
-title=[42.22.2] Carry Weight Multiplier
+title=[42.23.0] Carry Weight Multiplier
 description=Carry Weight Multiplier lets characters, bags, vehicles and the floor hold more, without changing how heavy anything really is. Items count for less in carry and capacity checks, while their real weight stays the same.
 description=
 description=[b]By default every item counts for a tenth of its weight, so everything holds ten times as much.[/b]
